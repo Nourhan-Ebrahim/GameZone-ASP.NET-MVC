@@ -1,0 +1,39 @@
+﻿@model GameDetailsDTO
+
+@{
+    ViewData["Title"] = Model?.Name ?? "Game Details";
+}
+
+<div class="card border-success rounded-4 mt-5 overflow-hidden shadow-sm">
+    <div class="row g-0">
+        <!-- Left side: Details -->
+        <div class="col-md-8 px-5 py-4 d-flex flex-column justify-content-between">
+            <div>
+                <h1 class="text-success fw-bolder">@Model.Name</h1>
+                <span class="badge bg-info fs-5 mb-3">@Model.CategoryName</span>
+                <p class="fs-5">@Model.Description</p>
+            </div>
+            <div class="mt-3">
+                @if (Model.Devices != null && Model.Devices.Any())
+                {
+                    @foreach (var device in Model.Devices)
+                    {
+                        <i class="@device.Icon me-3 fs-2 text-secondary" title="@device.Name"></i>
+                    }
+                }
+                else
+                {
+                    <span class="text-muted">No devices listed</span>
+                }
+            </div>
+        </div>
+
+        <!-- Right side: Cover Image -->
+        <div class="col-md-4 d-flex align-items-center justify-content-center p-3 bg-light">
+            <img src="~/files/images/@(Model.Cover ?? "user.jpeg")"
+                 alt="@Model.Name"
+                 class="rounded-3 border shadow-sm w-100"
+                 style="max-height: 400px; object-fit: cover;" />
+        </div>
+    </div>
+</div>

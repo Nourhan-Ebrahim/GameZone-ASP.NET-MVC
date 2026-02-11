@@ -1,0 +1,57 @@
+﻿@model IEnumerable<GameDTO>
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning mt-5 text-center">
+        <h4 class="alert-heading">No games yet 🎮</h4>
+        <p class="mb-0">Games will appear here once added.</p>
+    </div>
+}
+else
+{
+    <div class="row mt-5 g-4">
+        @foreach (var game in Model)
+        {
+            <div class="col-lg-4 col-md-6">
+                <a asp-controller="Games"
+                   asp-action="Details"
+                   asp-route-id="@game.Id"
+                   class="text-decoration-none">
+
+                    <div class="card game-card border-0 shadow-sm h-100 overflow-hidden">
+
+                        <!-- Image -->
+                        <div class="game-cover"
+                             style="background-image:url('/files/images/@(string.IsNullOrEmpty(game.Cover) ? "user.jpeg" : game.Cover)');">
+
+                            <!-- Category -->
+                            <span class="badge bg-dark position-absolute top-0 start-0 m-3 fs-6">
+                                @game.CategoryName
+                            </span>
+                        </div>
+
+                        <!-- Footer -->
+                        <div class="card-body bg-white">
+                            <h5 class="card-title text-dark fw-semibold mb-2">
+                                @game.Name
+                            </h5>
+
+                            <div class="d-flex gap-2 text-muted">
+                                @foreach (var gameDevice in game.Devices)
+                                {
+                                    <i class="@gameDevice.Icon fs-5"></i>
+                                }
+                            </div>
+                        </div>
+
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+}
+

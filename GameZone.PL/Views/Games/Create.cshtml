@@ -1,0 +1,67 @@
+﻿
+@model CreateGameDTO
+
+@{
+    ViewData["Title"] = "Add Game";
+}
+
+<h5>
+    <i class="bi bi-plus-circle-dotted"></i>
+    Add a new game
+</h5>
+
+<form asp-controller="Games" method="post" enctype="multipart/form-data">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label  class="form-label mt-4"asp-for="Name"></label>
+                <input type="text" class="form-control"  placeholder="Enter Name"  asp-for="Name">
+           <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="form-label mt-4" asp-for="CategoryId"></label>
+                <select class="form-select"  asp-for="CategoryId" asp-items="Model.Categories">
+                    <option>Select a Category</option>
+                </select>
+                <span asp-validation-for="CategoryId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="form-label mt-4" asp-for="SelectedDevices"></label>
+                <select class="form-select" asp-for="SelectedDevices" asp-items="Model.Devices" multiple>
+                    <option>Select a Devices</option>
+                </select>
+                <span asp-validation-for="SelectedDevices" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="form-label mt-4" asp-for="Description"></label>
+              <textarea class="form-control" asp-for="Description" placeholder="Enter Description"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="form-label mt-4" asp-for="Cover"></label>
+                <input type="file" class="form-control"  asp-for="Cover">
+                <small class="form-text text-muted">Only jpg ,jpeg ,png allowed with max size 1MB.</small>
+                <span asp-validation-for="Cover" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-dark mt-4 text-black">Save</button>
+        </div>
+        <div class="col-md-6 d-flex justify-content-center pt-4 overflow-hidden">
+            <img class="cover-preview d-none" alt="Cover Preview" style="max-width: 100%; height: auto;" />
+
+        </div>
+    </div>
+</form>
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+<script>
+    $(document).ready(function(){
+        $('#Cover').on('change', function(){
+     
+            if (this.files && this.files[0]) {
+                $('.cover-preview')
+                    .attr('src', window.URL.createObjectURL(this.files[0]))
+                    .removeClass('d-none');
+            }
+        });
+    });
+</script>

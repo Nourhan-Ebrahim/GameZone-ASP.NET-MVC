@@ -1,0 +1,96 @@
+﻿@model IEnumerable<GameDTO>
+
+@{
+    ViewData["Title"] = "Games";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-light mb-0">Games</h2>
+
+    <a class="btn btn-secondary btn-lg" asp-action="Create">
+        <i class="bi bi-plus-circle-dotted me-2"></i>
+        Add Game
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning mt-5">
+        <h4 class="alert-heading">No games!</h4>
+        <p class="mb-0">No games were added yet.</p>
+    </div>
+}
+else
+{
+    <div class="table-responsive mt-4">
+        <table class="table table-dark table-hover align-middle border border-primary rounded-3 overflow-hidden">
+            <tbody>
+                @foreach (var game in Model)
+                {
+                    <tr class="border-success">
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="me-3">
+                                    <img src="~/files/images/@(game.Cover ?? "user.jpeg")"
+                                         alt="@game.Name"
+                                         class="rounded-3 border"
+                                         style="width: 90px; height: 90px; object-fit: cover;" />
+                                </div>
+
+                                <div>
+                                    <h5 class="mb-1 text-light">@game.Name</h5>
+                                    <span class="badge bg-secondary">
+                                        @game.CategoryName
+                                    </span>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td class="text-end">
+                            <a class="btn btn-outline-info btn-sm me-2"
+                               asp-action="Edit"
+                               asp-route-id="@game.Id">
+                                <i class="bi bi-pencil-fill"></i>
+                            </a>
+
+                         
+                            <button type="button"
+                                    class="btn btn-outline-danger btn-sm me-2"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#DeleteModal-@game.Id">
+                                <i class="bi bi-trash3"></i>
+                            </button>
+
+                            <div class="modal fade" id="DeleteModal-@game.Id" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h1 class="modal-title fs-5" id="exampleModalLabel">Delete Game</h1>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            Are You Sure to Delete this Game?
+                                        </div>
+                                        <div class="modal-footer">
+                                            <form asp-action="Delete" asp-controller="Games" asp-route-id="@game.Id" class="mt-4">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                                <input type="submit" value="Delete" class="btn btn-danger" />
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+
+                    </tr>
+           
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@section Scripts
+{
+    <script src="~/js/games-index.js" asp-append-version="true"></script>
+}
